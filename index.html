@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Kapal Layar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Montserrat:wght@800&display=swap');
+
+        :root {
+            --sea: #004d7a;
+            --sky: #1a2a6c;
+            --ship-hull: #5d4037; /* Cokelat badan kapal */
+            --sail: #ffffff;      /* Putih layar */
+            --paper: #fdfaf0;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--sky), var(--sea));
+            font-family: 'Courier Prime', monospace;
+            overflow: hidden;
+        }
+
+        /* --- ANIMASI OMBAK --- */
+        .ocean {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            clip-path: polygon(0% 50%, 20% 40%, 40% 50%, 60% 40%, 80% 50%, 100% 40%, 100% 100%, 0% 100%);
+            animation: waves 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes waves {
+            from { transform: translateX(-20px); }
+            to { transform: translateX(20px); }
+        }
+
+        /* --- KAPAL BERLAYAR --- */
+        .ship-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.6s ease;
+            animation: floating 4s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* Layar Kapal */
+        .sail {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 120px;
+            height: 140px;
+            background: var(--sail);
+            clip-path: polygon(0% 100%, 100% 100%, 0% 0%);
+            transform: translateX(-50%);
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Tiang */
+        .mast {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 6px;
+            height: 150px;
+            background: #3e2723;
+            transform: translateX(-50%);
+        }
+
+        /* Badan Kapal */
+        .hull {
+            position: absolute;
+            bottom: 40px;
+            width: 220px;
+            height: 60px;
+            background: var(--ship-hull);
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- SURAT --- */
+        .letter {
+            position: absolute;
+            width: 280px;
+            background: var(--paper);
+            padding: 30px 20px;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.5) translateY(100px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #333;
+            z-index: 10;
+        }
+
+        .letter h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--sea);
+            margin: 0 0 15px 0;
+            border-bottom: 2px solid var(--sea);
+            display: inline-block;
+        }
+
+        /* --- LOGIKA KLIK --- */
+        .active .ship-container {
+            transform: scale(0.5) translateY(-200px);
+            opacity: 0.3;
+            filter: blur(2px);
+        }
+
+        .active .letter {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 40px;
+            color: white;
+            opacity: 0.5;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean"></div>
+
+    <div id="wrapper" style="display: flex; justify-content: center; align-items: center; width: 100%;">
+        <div class="ship-container" onclick="openShip()">
+            <div class="mast"></div>
+            <div class="sail"></div>
+            <div class="hull"></div>
+        </div>
+
+        <div class="letter">
+            <h3>Hi sylvester</h3>
+            <p style="font-size: 1.1rem; font-weight: bold;">Semangat berlayar,</p>
+            <p style="font-size: 1rem;">Hati-hati selalu!</p>
+			            <p style="font-size: 1rem;">-lala cantik-</p>
+            <div style="margin-top: 20px; font-size: 1.2rem;">⚓ 🌊 ⚓</div>
+        </div>
+    </div>
+
+    <div class="hint">Klik Kapal Layar</div>
+
+    <script>
+        function openShip() {
+            const wrapper = document.getElementById('wrapper');
+            wrapper.classList.toggle('active');
+            
+            const hint = document.querySelector('.hint');
+            hint.style.opacity = wrapper.classList.contains('active') ? '0' : '0.5';
+        }
+    </script>
+</body>
+</html>
